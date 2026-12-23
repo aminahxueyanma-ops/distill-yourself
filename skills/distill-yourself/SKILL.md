@@ -53,7 +53,7 @@ Use `references/ai-handover.md`. First take stock: run `python build_kb.py ai-in
 
 Test the plugin as a user before calling it the default. When it works, make "ask the plugin first, originals are the backup" the handover rule.
 
-## Phase 5 - Check and close out
+## Phase 5 - Tie up loose ends
 
 1. Check the map against live systems one more time: ticket status, owners, release state.
 2. Reassign everything still in the user's name; leave unclaimed items marked for the team to pick up.

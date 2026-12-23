@@ -1,64 +1,87 @@
-# Distill Yourself · Hand over your work, including the AI part
+# Distill Yourself: leaving your job? Don't forget your AI
 
 [中文](README.md)
 
-After working with AI for a while, many people find that handing over files is easy and handing over the AI is not. Hundreds of conversations, memory files, skills you wrote, documents and prototypes AI made for you: all of it sits in your own account and on your own machine, and it stops when you leave.
+Everyone knows how to hand over files: make a folder, write a doc, hold a few meetings.
 
-This plugin splits a full handover into five phases, and Claude walks you through them. You make every call. The AI finds, sorts, drafts and checks.
+But if you've spent the last year or two working with AI, there's a big chunk you won't know how to hand over:
 
-## Five phases
+- hundreds of conversations that show how every decision was reached;
+- your AI's memory, full of project context, your habits, and maybe some personal details that shouldn't stay;
+- skills and scripts you wrote that your team now uses every day;
+- documents, prototypes and shared links your AI made, all tied to your account.
 
-1. **List the to-dos.** Don't start the document yet. The AI goes through your material and lists the questions only you can answer, each with a recommendation: where material goes, who takes which project, what is in scope, what happens to keys. You decide each one. Everything later follows those answers.
-2. **Draft the handover map.** The handover document is only a map: where things are, who takes what, what is left. Every status is checked against the live task system, because AI memory goes stale. No local paths.
-3. **Separate personal from company.** This is the riskiest phase.
-   - First agree which kinds of material never leave: personal files, real client data, identity documents, secrets.
-   - Go through the rest folder by folder. Nothing is uploaded until you say yes.
-   - Find personal content mixed into work material, especially in the AI's memory. Move those originals to a personal folder and delete the copies.
-   - Leave keys until the last day: disable first, then delete.
-4. **Hand over the AI part.** Take stock of your AI assets, then handle each kind:
-   - Conversations are not transferred. Distill them into a work note per project, plus a prompt that lets a colleague's AI resume where you stopped.
-   - Split memory files: project facts go into the work notes, personal preferences stay behind.
-   - Turn project documents into a **knowledge plugin**. Colleagues install it and get answers with the source.
-   - Move the skills and scripts you use every week to a team repo, with an owner.
-   - List the AI-made documents, prototypes and shared links tied to your account, and check before your last day that they still open.
-5. **Check and close out.**
+When you leave, all of that stops working. A colleague opens a new chat, and their AI knows nothing. They start from zero.
+
+Distill Yourself is a Claude plugin that walks you through the whole handover, **including the AI part**.
+
+## Handing over the AI part
+
+| What you have | What to do with it |
+|---|---|
+| Conversations | Don't transfer them. Distill them into a work note per project, plus a short "pick-up prompt". A colleague gives both to their own AI and carries on where you stopped. |
+| AI memory | Pull it apart. Project facts go into the work notes. Personal preferences and private details stay with you, or get deleted. |
+| Project documents | Turn them into a knowledge plugin. Colleagues install it and ask "why did we decide this?", and get the answer plus where the original lives. |
+| Your skills and scripts | If people still use them, move them to a team repo and give them an owner. |
+| AI-made docs, prototypes, links | Make a list. Before you go, open each one and check it still works for someone who isn't you. |
+
+Not sure how much you've built up? The plugin ships a script that counts it for you: memory files, skills, conversations. It reads names and counts only, never content.
+
+## The whole handover, in five steps
+
+The AI digs through material, sorts it, drafts and double-checks. You make every call.
+
+1. **Make a list before you write anything.** The AI reads through your material and pulls out the questions only you can answer: where things go, who takes which project, what happens to keys. Each comes with a suggestion. You decide, and everything after follows.
+2. **Write the handover doc.** Treat it as a map: where things are, who owns them now, what's unfinished. Check every status against your task tracker, because your AI's memory may be out of date.
+3. **Separate personal from work.** This is where things go wrong.
+   - Agree first on what never leaves: personal files, real client data, ID documents, secrets.
+   - Go through everything else folder by folder. Nothing is uploaded until you say so.
+   - Pick out personal content mixed into work material, especially in your AI's memory. Move the originals to your own folder and delete the copies.
+   - Leave keys until your last day: disable first, then delete.
+4. **Hand over the AI.** That's the table above.
+5. **Tie up loose ends.**
    - Reassign every ticket in your name.
-   - Finish what is nearly done, so nothing is left hanging.
-   - In the first handover meeting, everyone installs the plugin and asks it one real question.
-   - On the last day, clear keys and clean up your machine.
+   - Finish anything that's nearly done. Don't leave someone half a job.
+   - At the first handover meeting, have everyone install the plugin and ask it one real question.
+   - On your last day, clear your keys and clean up your machine.
+
+I worked this out with Claude while handing over my own job. The hardest part wasn't the files, it was everything inside the AI. So I turned the process into a plugin.
 
 ## Install
 
-**Claude Code**
+**Claude Code**: run these one at a time. Press Enter on the first and let it finish before typing the second.
 
 ```
 /plugin marketplace add aminahxueyanma-ops/distill-yourself
+```
+
+```
 /plugin install distill-yourself@distill-yourself
 ```
 
-**Claude desktop / web**: download this repo as a zip and use Upload a plugin on the Plugins page.
+**Claude desktop / web**: download this repo as a zip, then choose Upload a plugin on the Plugins page.
 
-Once installed, say "I'm leaving, help me with the handover".
+Then just tell Claude "I'm leaving, help me with the handover" and it starts at step one.
 
-The script needs Python 3.9+. For Office and PDF files: `pip install -r scripts/requirements.txt`.
+The script needs Python 3.9+. If your material includes Office or PDF files: `pip install -r scripts/requirements.txt`.
 
-## Script
+## Using the script
 
 ```
-python scripts/build_kb.py ai-inventory --root "<work folder>"   # memory, instructions, skills, plugins, sessions: names and counts only
-python scripts/build_kb.py scan "<docs folder>"                  # excluded and secret-looking files, never content
+python scripts/build_kb.py ai-inventory --root "<work folder>"   # count your AI assets: names and numbers only
+python scripts/build_kb.py scan "<docs folder>"                  # what to exclude, what looks like a secret (never prints content)
 python scripts/build_kb.py build "<docs folder>" --name alex-projects-knowledge --owner "Alex" \
   --source-label "Shared drive: Team/Handover" --notes-dir work-notes
-python scripts/build_kb.py pack alex-projects-knowledge
+python scripts/build_kb.py pack alex-projects-knowledge          # after filling the TODOs in index.md
 ```
 
-Try it on the fictional sample in `examples/demo-source`.
+Want to try it first? There's a fictional sample in `examples/demo-source`.
 
-## Caveats
+## A few warnings
 
-- The knowledge plugin is a snapshot. Current behaviour and decisions live in your tracker, specs and code.
-- Masking and secret detection are pattern-based and can miss or over-match. A person must review the separation phase, and company data rules come first.
-- Make sure you may share the material within your team.
+- The knowledge plugin is a snapshot of the day you leave. After that, your tracker, specs and code are the source of truth.
+- Masking and secret detection are pattern-based. They will miss things and flag things wrongly. A person must check the personal-vs-work step, and your company's data rules come first.
+- Before sharing, make sure you're allowed to share the material with your team.
 
 ## License
 
