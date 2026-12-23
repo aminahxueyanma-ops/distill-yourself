@@ -1,0 +1,20 @@
+{
+  "name": "distill-yourself",
+  "displayName": "Distill Yourself",
+  "version": "0.2.0",
+  "description": "Hand over your work before you leave, including the AI part: to-dos, handover map, separating personal from company material, distilling conversations and memory into work notes, moving skills to a team repo, and a knowledge plugin colleagues can ask.",
+  "author": {
+    "name": "aminahxueyanma-ops"
+  },
+  "license": "MIT",
+  "keywords": [
+    "handover",
+    "offboarding",
+    "ai-handover",
+    "knowledge-base",
+    "plugin",
+    "skill"
+  ],
+  "homepage": "https://github.com/aminahxueyanma-ops/distill-yourself",
+  "repository": "https://github.com/aminahxueyanma-ops/distill-yourself"
+}

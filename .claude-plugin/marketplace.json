@@ -1,0 +1,14 @@
+{
+  "name": "distill-yourself",
+  "owner": {
+    "name": "aminahxueyanma-ops"
+  },
+  "plugins": [
+    {
+      "name": "distill-yourself",
+      "source": "./",
+      "description": "Hand over your work before you leave, including the AI part: to-dos, handover map, separating personal from company material, distilling conversations and memory into work notes, moving skills to a team repo, and a knowledge plugin colleagues can ask."
+    }
+  ],
+  "description": "Distill Yourself: hand over your work before you leave, including the AI part: to-dos, handover map, separating personal from company material, distilling conversations and memory into work notes, moving skills to a team repo, and a knowledge plugin colleagues can ask."
+}
